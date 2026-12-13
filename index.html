@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>FOUR CUTS · 2026.12.13</title>
+<meta property="og:title" content="FOUR CUTS · 2026.12.13">
+<meta property="og:image" content="og.jpg">
+<style>
+:root{--navy:#1c3558;--cream:#f1e6cf;--sky:#cfe0e6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--navy);color:var(--cream);font-family:-apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:28px 18px 40px}
+header{text-align:center;margin-bottom:18px}
+header .brand{font-size:13px;letter-spacing:.32em;opacity:.8}
+header h1{font-size:22px;letter-spacing:.12em;font-weight:700;margin-top:6px}
+header .date{font-size:13px;opacity:.75;margin-top:4px;letter-spacing:.1em}
+.card{width:100%;max-width:440px;background:#fff1;border-radius:14px;padding:10px;box-shadow:0 10px 30px #0006}
+video,img{width:100%;display:block;border-radius:8px}
+.tap{font-size:12px;opacity:.7;text-align:center;margin:10px 0 0}
+.tabs{display:flex;gap:8px;justify-content:center;margin:26px 0 12px}
+.tabs button{background:none;border:1px solid var(--cream);color:var(--cream);padding:7px 16px;border-radius:999px;font-size:13px;letter-spacing:.08em}
+.tabs button.on{background:var(--cream);color:var(--navy)}
+.dl{display:flex;gap:10px;width:100%;max-width:440px;margin-top:18px}
+.dl a{flex:1;text-align:center;text-decoration:none;background:var(--cream);color:var(--navy);font-weight:700;font-size:14px;padding:13px 0;border-radius:10px}
+footer{margin-top:28px;font-size:11px;opacity:.55;letter-spacing:.2em}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">FOUR CUTS / PHOTO BOOTH</div>
+  <h1>MEMORIES ♥</h1>
+  <div class="date">2026.12.13</div>
+</header>
+<div class="card">
+  <video id="v" src="video.mp4" poster="photo_color.jpg" autoplay muted playsinline loop></video>
+</div>
+<p class="tap" id="tap">화면을 누르면 소리가 켜져요</p>
+<div class="tabs"><button class="on" data-src="photo_color.jpg">COLOR</button><button data-src="photo_bw.jpg">B&amp;W</button></div>
+<div class="card"><img id="ph" src="photo_color.jpg" alt="four cuts"></div>
+<div class="dl">
+  <a href="video.mp4" download="4cut_video.mp4">영상 저장</a>
+  <a id="pdl" href="photo_color.jpg" download="4cut_photo.jpg">사진 저장</a>
+</div>
+<footer>ORIGINAL 4CUTS</footer>
+<script>
+const v=document.getElementById('v'),t=document.getElementById('tap');
+v.addEventListener('click',()=>{v.muted=!v.muted;v.currentTime=0;v.play();t.textContent=v.muted?'화면을 누르면 소리가 켜져요':'소리 켜짐 · 다시 누르면 꺼져요'});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('ph').src=b.dataset.src;document.getElementById('pdl').href=b.dataset.src});
+</script>
+</body>
+</html>
